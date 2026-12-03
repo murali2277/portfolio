@@ -1,0 +1,19 @@
+# Netlify must build the Vite app; serving the repo as-is ships raw .jsx the browser can't run.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 requires Node 20.19+.
+  NODE_VERSION = "22"
+
+# Built JS/CSS file names include a content hash, so they can be cached forever.
+[[headers]]
+  for = "/assets/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
