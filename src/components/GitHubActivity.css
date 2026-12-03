@@ -1,0 +1,240 @@
+.gh {
+  position: relative;
+  margin-top: clamp(4rem, 8vw, 6rem);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 60% 80% at 100% 0%, rgba(212, 255, 63, 0.07), transparent 60%),
+    var(--bg-2);
+}
+
+.gh__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.gh__label {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+}
+
+.gh__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.gh__title .accent {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.gh__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.gh__link:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.gh__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 2rem 0 2.25rem;
+}
+
+.gh__stat {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.gh__stat-value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gh__stat-value small {
+  font-size: 0.5em;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.gh__stat-label {
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+/* The graph scrolls sideways on narrow screens instead of shrinking cells to dust. */
+.gh__scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.25rem;
+  scrollbar-width: thin;
+}
+
+.gh__graph {
+  min-width: 720px;
+}
+
+.gh__months,
+.gh__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), 1fr);
+  column-gap: 4px;
+}
+
+.gh__months {
+  margin-bottom: 0.5rem;
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+.gh__months span {
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.gh__grid {
+  position: relative;
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  row-gap: 4px;
+}
+
+.gh__cell {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: #17171d;
+  /* No transition on transform: GSAP animates it, and a CSS transition would fight the tween. */
+  transition: box-shadow 0.25s, filter 0.25s;
+}
+
+.gh__cell.is-empty {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.gh__cell.l1 {
+  background: rgba(212, 255, 63, 0.22);
+}
+
+.gh__cell.l2 {
+  background: rgba(212, 255, 63, 0.45);
+}
+
+.gh__cell.l3 {
+  background: rgba(212, 255, 63, 0.72);
+}
+
+.gh__cell.l4 {
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(212, 255, 63, 0.35);
+}
+
+.gh__grid .gh__cell[data-date]:hover {
+  position: relative;
+  z-index: 1;
+  filter: brightness(1.4);
+  box-shadow:
+    0 0 0 2px var(--bg-2),
+    0 0 0 3px var(--accent),
+    0 0 16px rgba(212, 255, 63, 0.7);
+}
+
+.gh__scan {
+  position: absolute;
+  inset: -6px 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 70%,
+    rgba(212, 255, 63, 0.12) 96%,
+    var(--accent) 99.6%,
+    transparent 100%
+  );
+  opacity: 0;
+}
+
+.gh__legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 1rem;
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+.gh__legend .gh__cell {
+  width: 12px;
+  margin: 0 1px;
+}
+
+.gh__legend .gh__cell:first-of-type {
+  margin-left: 0.5rem;
+}
+
+.gh__legend .gh__cell:last-of-type {
+  margin-right: 0.5rem;
+}
+
+.gh__snake {
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.gh__tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.68rem;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.gh__tip.is-on {
+  opacity: 1;
+}
+
+@media (max-width: 800px) {
+  .gh__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

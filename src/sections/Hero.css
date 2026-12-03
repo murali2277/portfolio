@@ -1,0 +1,198 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(var(--nav-h) + 2rem) 0 2rem;
+  overflow: hidden;
+}
+
+.hero__field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 85%);
+}
+
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__glow-follow {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+
+.hero__orb--a {
+  width: 46vw;
+  height: 46vw;
+  right: -8vw;
+  top: -4vw;
+  background: radial-gradient(circle, rgba(212, 255, 63, 0.38), transparent 65%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.hero__orb--b {
+  width: 38vw;
+  height: 38vw;
+  right: 18vw;
+  top: 16vw;
+  background: radial-gradient(circle, rgba(157, 123, 255, 0.35), transparent 65%);
+  animation: drift 18s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(-6vw, 4vw) scale(1.15);
+  }
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-hero);
+  font-weight: 800;
+  font-size: clamp(4rem, 15vw, 15rem);
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin-left: -0.05em;
+  transform-style: preserve-3d;
+  cursor: default;
+  user-select: none;
+}
+
+/* Each letter's weight, width and highlight are driven from JS through these variables. */
+.hchar {
+  --wght: 800;
+  --wdth: 100;
+  --hot: 0;
+  font-variation-settings:
+    'opsz' 96,
+    'wght' var(--wght),
+    'wdth' var(--wdth);
+  color: color-mix(in srgb, var(--accent) calc(var(--hot) * 100%), var(--text));
+  will-change: transform;
+}
+
+/* Near-transparent at rest so only the filter's outline shows; fills lime as --hot rises. */
+.hero__line--2 .hchar {
+  color: color-mix(in srgb, var(--accent) calc(var(--hot) * 100%), rgba(240, 239, 233, 0.02));
+}
+
+.hero__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero__line--2 {
+  align-self: flex-end;
+  filter: url(#hero-outline);
+}
+
+.hero__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.hero__line--2 > * {
+  padding-right: 0.02em;
+}
+
+.hero__rule {
+  display: block;
+  height: 1px;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0;
+  background: var(--line-strong);
+  transform-origin: left;
+}
+
+.hero__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.hero__lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+
+.hero__roles {
+  display: inline-grid;
+  perspective: 600px;
+  vertical-align: bottom;
+  overflow: hidden;
+  color: var(--text);
+}
+
+.hero__role {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.hero__ctas {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.hero__meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: clamp(2rem, 5vw, 4rem);
+  color: var(--dim);
+}
+
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+}
+
+.hero__scroll svg {
+  animation: nudge 1.8s var(--ease) infinite;
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero__line--2 {
+    align-self: flex-start;
+  }
+}

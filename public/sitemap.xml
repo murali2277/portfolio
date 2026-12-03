@@ -3,12 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://buildwithmk.app/</loc>
-    <lastmod>2025-09-20</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://buildwithmk.app/assets/mk%20logo.jpg</image:loc>
-      <image:title>Murali Kumar S - Python Full Stack Developer Portfolio</image:title>
+      <image:loc>https://buildwithmk.app/assets/mk-logo.jpg</image:loc>
+      <image:title>Murali Kumar S - Software Development Engineer Portfolio</image:title>
     </image:image>
   </url>
 </urlset>

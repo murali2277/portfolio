@@ -1,0 +1,12 @@
+{
+  "name": "Murali Kumar S | Software Development Engineer",
+  "short_name": "MK Portfolio",
+  "description": "Portfolio of Murali Kumar S, a full stack and mobile Software Development Engineer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

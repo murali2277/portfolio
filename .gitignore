@@ -38,3 +38,6 @@ temp/
 # Debug
 .npm
 .eslintcache
+# Personal documents (resume contains contact details)
+*.docx
+*.pdf

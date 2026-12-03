@@ -1,0 +1,225 @@
+.skills {
+  position: relative;
+}
+
+.skills__pin {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-h) + 1rem) 0 2rem;
+  overflow: hidden;
+}
+
+.skills__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.skills__heading {
+  margin-bottom: 2.25rem;
+}
+
+.skills__heading .sh__title {
+  font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+}
+
+.skills__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.skills__tab {
+  height: 2.35rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  transition:
+    color 0.35s,
+    background 0.35s,
+    border-color 0.35s;
+}
+
+.skills__tab:hover {
+  color: var(--text);
+  border-color: var(--c);
+}
+
+.skills__tab.is-active {
+  background: var(--c);
+  border-color: var(--c);
+  color: #0a0a0a;
+  font-weight: 500;
+}
+
+.skills__detail {
+  min-height: 15rem;
+  perspective: 800px;
+}
+
+.skills__detail-head {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.skills__count {
+  color: var(--c);
+}
+
+.skills__detail-mask {
+  overflow: hidden;
+}
+
+.skills__detail-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.skills__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skills__chip {
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--c);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  transform-origin: 50% 100%;
+}
+
+.skills__note {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.skills__stage {
+  position: relative;
+}
+
+.skills__stage-inner {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+  width: min(100%, calc(100vh - var(--nav-h) - 5rem));
+  margin: 0 auto;
+  cursor: grab;
+}
+
+.skills__stage-inner:active {
+  cursor: grabbing;
+}
+
+.skills__halo {
+  position: absolute;
+  inset: 18%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%);
+  filter: blur(40px);
+  transition: background 0.8s;
+}
+
+.skills__loading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--dim);
+}
+
+.skills__hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  color: var(--dim);
+}
+
+.skills__meter {
+  position: relative;
+  width: 1px;
+  height: 2.5rem;
+  background: var(--line-strong);
+}
+
+.skills__meter-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+/* Labels on the sphere (also used by the no-WebGL fallback). */
+.orb-label {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #d8d6cf;
+  background: rgba(19, 19, 24, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    color 0.5s,
+    background 0.5s,
+    border-color 0.5s,
+    box-shadow 0.5s;
+  will-change: transform, opacity;
+}
+
+.orb-label.is-active {
+  color: #0a0a0a;
+  background: var(--c);
+  border-color: var(--c);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+.skills__flat {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1rem;
+}
+
+@media (max-width: 899px) {
+  .skills__pin {
+    padding: clamp(5rem, 14vw, 8rem) 0;
+  }
+
+  .skills__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .skills__stage-inner {
+    width: min(100%, 520px);
+  }
+
+  .skills__detail {
+    min-height: 0;
+  }
+
+  .orb-label {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.66rem;
+  }
+}
